@@ -7,7 +7,7 @@ KEYBOARD_LAYOUTS = {
     "104": {
         "name": "104键（标准全尺寸）",
         "rows": [
-            # 第一行：Esc, F1-F12
+            # 第一行：Esc, F1-F12, PrtSc, ScrLk, Pause
             [
                 {"code": "Esc", "width": 1, "height": 1, "label": "Esc"},
                 {"code": "F1", "width": 1, "height": 1, "label": "F1"},
@@ -26,7 +26,7 @@ KEYBOARD_LAYOUTS = {
                 {"code": "ScrLk", "width": 1, "height": 1, "label": "ScrLk"},
                 {"code": "Pause", "width": 1, "height": 1, "label": "Pause"},
             ],
-            # 第二行：主键盘第一行
+            # 第二行：主键盘第一行 + 小键盘NumLock, /, *, -
             [
                 {"code": "Backquote", "width": 1, "height": 1, "label": "`"},
                 {"code": "1", "width": 1, "height": 1, "label": "1"},
@@ -45,8 +45,12 @@ KEYBOARD_LAYOUTS = {
                 {"code": "Insert", "width": 1, "height": 1, "label": "Ins"},
                 {"code": "Home", "width": 1, "height": 1, "label": "Home"},
                 {"code": "PageUp", "width": 1, "height": 1, "label": "PgUp"},
+                {"code": "NumLock", "width": 1, "height": 1, "label": "Num"},
+                {"code": "NumpadSlash", "width": 1, "height": 1, "label": "/"},
+                {"code": "NumpadAsterisk", "width": 1, "height": 1, "label": "*"},
+                {"code": "NumpadMinus", "width": 1, "height": 1, "label": "-"},
             ],
-            # 第三行：Tab, Q-P
+            # 第三行：Tab, Q-P + 小键盘7-9, +
             [
                 {"code": "Tab", "width": 1.5, "height": 1, "label": "Tab"},
                 {"code": "Q", "width": 1, "height": 1, "label": "Q"},
@@ -65,8 +69,12 @@ KEYBOARD_LAYOUTS = {
                 {"code": "Delete", "width": 1, "height": 1, "label": "Del"},
                 {"code": "End", "width": 1, "height": 1, "label": "End"},
                 {"code": "PageDown", "width": 1, "height": 1, "label": "PgDn"},
+                {"code": "Numpad7", "width": 1, "height": 1, "label": "7"},
+                {"code": "Numpad8", "width": 1, "height": 1, "label": "8"},
+                {"code": "Numpad9", "width": 1, "height": 1, "label": "9"},
+                {"code": "NumpadPlus", "width": 1, "height": 2, "label": "+"},
             ],
-            # 第四行：Caps, A-L, Enter
+            # 第四行：Caps, A-L, Enter + 小键盘4-6
             [
                 {"code": "CapsLock", "width": 1.75, "height": 1, "label": "Caps"},
                 {"code": "A", "width": 1, "height": 1, "label": "A"},
@@ -81,8 +89,11 @@ KEYBOARD_LAYOUTS = {
                 {"code": "Semicolon", "width": 1, "height": 1, "label": ";"},
                 {"code": "Quote", "width": 1, "height": 1, "label": "'"},
                 {"code": "Enter", "width": 2.25, "height": 1, "label": "Enter"},
+                {"code": "Numpad4", "width": 1, "height": 1, "label": "4"},
+                {"code": "Numpad5", "width": 1, "height": 1, "label": "5"},
+                {"code": "Numpad6", "width": 1, "height": 1, "label": "6"},
             ],
-            # 第五行：Shift, Z-M
+            # 第五行：Shift, Z-M, Shift, ↑ + 小键盘1-3, Enter
             [
                 {"code": "LeftShift", "width": 2.25, "height": 1, "label": "Shift"},
                 {"code": "Z", "width": 1, "height": 1, "label": "Z"},
@@ -97,8 +108,12 @@ KEYBOARD_LAYOUTS = {
                 {"code": "Slash", "width": 1, "height": 1, "label": "/"},
                 {"code": "RightShift", "width": 2.75, "height": 1, "label": "Shift"},
                 {"code": "UpArrow", "width": 1, "height": 1, "label": "↑"},
+                {"code": "Numpad1", "width": 1, "height": 1, "label": "1"},
+                {"code": "Numpad2", "width": 1, "height": 1, "label": "2"},
+                {"code": "Numpad3", "width": 1, "height": 1, "label": "3"},
+                {"code": "NumpadEnter", "width": 1, "height": 2, "label": "Enter"},
             ],
-            # 第六行：Ctrl, Win, Alt, Space, Alt, Win, Menu, Ctrl, 箭头键
+            # 第六行：Ctrl, Win, Alt, Space, Alt, Win, Menu, Ctrl, ←↓→ + 小键盘0, .
             [
                 {"code": "LeftCtrl", "width": 1.25, "height": 1, "label": "Ctrl"},
                 {"code": "LeftWin", "width": 1.25, "height": 1, "label": "Win"},
@@ -111,36 +126,6 @@ KEYBOARD_LAYOUTS = {
                 {"code": "LeftArrow", "width": 1, "height": 1, "label": "←"},
                 {"code": "DownArrow", "width": 1, "height": 1, "label": "↓"},
                 {"code": "RightArrow", "width": 1, "height": 1, "label": "→"},
-            ],
-            # 第七行：小键盘
-            [
-                {"code": "NumLock", "width": 1, "height": 1, "label": "Num"},
-                {"code": "NumpadSlash", "width": 1, "height": 1, "label": "/"},
-                {"code": "NumpadAsterisk", "width": 1, "height": 1, "label": "*"},
-                {"code": "NumpadMinus", "width": 1, "height": 1, "label": "-"},
-            ],
-            # 第八行：小键盘数字7-9, +
-            [
-                {"code": "Numpad7", "width": 1, "height": 1, "label": "7"},
-                {"code": "Numpad8", "width": 1, "height": 1, "label": "8"},
-                {"code": "Numpad9", "width": 1, "height": 1, "label": "9"},
-                {"code": "NumpadPlus", "width": 1, "height": 2, "label": "+"},
-            ],
-            # 第九行：小键盘数字4-6
-            [
-                {"code": "Numpad4", "width": 1, "height": 1, "label": "4"},
-                {"code": "Numpad5", "width": 1, "height": 1, "label": "5"},
-                {"code": "Numpad6", "width": 1, "height": 1, "label": "6"},
-            ],
-            # 第十行：小键盘数字1-3, Enter
-            [
-                {"code": "Numpad1", "width": 1, "height": 1, "label": "1"},
-                {"code": "Numpad2", "width": 1, "height": 1, "label": "2"},
-                {"code": "Numpad3", "width": 1, "height": 1, "label": "3"},
-                {"code": "NumpadEnter", "width": 1, "height": 2, "label": "Enter"},
-            ],
-            # 第十一行：小键盘0, .
-            [
                 {"code": "Numpad0", "width": 2, "height": 1, "label": "0"},
                 {"code": "NumpadPeriod", "width": 1, "height": 1, "label": "."},
             ],

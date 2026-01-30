@@ -29,6 +29,7 @@ class KeyButton(QFrame):
         self.setFrameStyle(QFrame.StyledPanel | QFrame.Raised)
         self.setMouseTracking(True)
         self.custom_label = key_data.get('custom_label', '')
+        self.function = key_data.get('function', '')
         self.custom_color = key_data.get('custom_color', None)
         self.custom_text_color = key_data.get('custom_text_color', None)
         
@@ -50,21 +51,50 @@ class KeyButton(QFrame):
                                self.config.get('key_radius', 5))
         
         # 绘制文本
-        label = self.custom_label if self.custom_label else self.key_data['label']
+        # 原键名称始终显示在第一行
+        label = self.key_data['label']
+        # 功能描述显示在第二行
+        function = self.function if self.function else self.custom_label
+        
         if self.custom_text_color:
             text_color = QColor(self.custom_text_color)
         else:
             text_color = QColor(self.config.get('key_text_color', '#333333'))
         
         painter.setPen(text_color)
+        
+        # 根据键位大小自适应计算字体大小
+        rect = self.rect()
+        base_font_size = min(rect.width(), rect.height()) // 3
+        
         font = QFont()
         font.setFamily(self.config.get('font_family', 'Arial'))
-        font.setPointSize(self.config.get('font_size', 12))
         font.setBold(self.config.get('font_bold', False))
         painter.setFont(font)
         
-        rect = self.rect()
-        painter.drawText(rect, Qt.AlignCenter, label)
+        # 如果有功能描述，分两行显示
+        if function:
+            # 计算两行的位置
+            font.setPointSize(base_font_size)
+            painter.setFont(font)
+            metrics = painter.fontMetrics()
+            label_height = metrics.height()
+            function_height = metrics.height()
+            total_height = label_height + function_height + 4  # 4是行间距
+            
+            # 绘制键位名称（上方）
+            label_rect = QRect(0, (rect.height() - total_height) // 2, rect.width(), label_height)
+            painter.drawText(label_rect, Qt.AlignCenter, label)
+            
+            # 绘制功能描述（下方）
+            function_rect = QRect(0, (rect.height() - total_height) // 2 + label_height + 4, 
+                                  rect.width(), function_height)
+            painter.drawText(function_rect, Qt.AlignCenter, function)
+        else:
+            # 没有功能描述，居中显示键位名称
+            font.setPointSize(base_font_size)
+            painter.setFont(font)
+            painter.drawText(rect, Qt.AlignCenter, label)
         
     def mousePressEvent(self, event):
         self.clicked.emit(self.key_data['code'])
@@ -75,6 +105,10 @@ class KeyButton(QFrame):
         
     def set_custom_label(self, label):
         self.custom_label = label
+        self.update()
+        
+    def set_function(self, function):
+        self.function = function
         self.update()
         
     def set_custom_color(self, color):
@@ -140,6 +174,7 @@ class KeyboardWidget(QWidget):
             button = self.key_buttons[key_code]
             button.key_data.update(custom_data)
             button.set_custom_label(custom_data.get('custom_label', ''))
+            button.set_function(custom_data.get('function', ''))
             button.set_custom_color(custom_data.get('custom_color', None))
             button.set_custom_text_color(custom_data.get('custom_text_color', None))
             
@@ -279,6 +314,12 @@ class KeyEditPanel(QWidget):
         self.custom_label.textChanged.connect(self.update_key_data)
         form_layout.addRow("自定义标签:", self.custom_label)
         
+        # 功能描述
+        self.function_label = QLineEdit()
+        self.function_label.setPlaceholderText("例如：左探头")
+        self.function_label.textChanged.connect(self.update_key_data)
+        form_layout.addRow("功能描述:", self.function_label)
+        
         # 键位颜色
         self.key_color = QPushButton("选择颜色")
         self.key_color.clicked.connect(self.choose_key_color)
@@ -303,6 +344,7 @@ class KeyEditPanel(QWidget):
         self.current_key = key_code
         self.key_label.setText(key_data['label'])
         self.custom_label.setText(key_data.get('custom_label', ''))
+        self.function_label.setText(key_data.get('function', ''))
         self.setEnabled(True)
         
         if key_data.get('custom_color'):
@@ -319,6 +361,7 @@ class KeyEditPanel(QWidget):
         if self.current_key:
             data = {
                 'custom_label': self.custom_label.text(),
+                'function': self.function_label.text(),
             }
             if self.key_color.text() != "默认":
                 data['custom_color'] = self.key_color.text()
@@ -341,6 +384,7 @@ class KeyEditPanel(QWidget):
     def reset_key(self):
         if self.current_key:
             self.custom_label.clear()
+            self.function_label.clear()
             self.key_color.setText("默认")
             self.text_color.setText("默认")
             self.update_key_data()
@@ -481,7 +525,8 @@ class MainWindow(QMainWindow):
         for row in layout_data['rows']:
             row_width = sum(int(key_size * k['width']) + key_spacing for k in row) - key_spacing
             max_width = max(max_width, row_width)
-            total_height += int(key_size * k['height']) + key_spacing
+            row_height = max(int(key_size * k['height']) for k in row)
+            total_height += row_height + key_spacing
         total_height -= key_spacing
         
         # 添加边距
@@ -495,11 +540,34 @@ class MainWindow(QMainWindow):
         draw = ImageDraw.Draw(image)
         
         # 尝试加载字体
+        font = None
+        font_family = self.config.get('font_family', 'Arial')
+        font_size = self.config.get('font_size', 12)
+        
+        # 尝试用户配置的字体
         try:
-            font_family = self.config.get('font_family', 'Arial')
-            font_size = self.config.get('font_size', 12)
             font = ImageFont.truetype(font_family, font_size)
         except:
+            # 尝试常见的中文字体
+            chinese_fonts = [
+                'msyh.ttc',  # 微软雅黑
+                'simsun.ttc',  # 宋体
+                'simhei.ttf',  # 黑体
+                'simkai.ttf',  # 楷体
+                'simfang.ttf',  # 仿宋
+                'STHeiti',  # 华文黑体
+                'STSong',  # 华文宋体
+                'STKaiti',  # 华文楷体
+                'STFangsong',  # 华文仿宋
+            ]
+            for chinese_font in chinese_fonts:
+                try:
+                    font = ImageFont.truetype(chinese_font, font_size)
+                    break
+                except:
+                    continue
+        
+        if font is None:
             font = ImageFont.load_default()
         
         # 绘制键位
@@ -531,17 +599,74 @@ class MainWindow(QMainWindow):
                 )
                 
                 # 绘制文本
-                label = custom_data.get('custom_label', key_data['label'])
+                # 原键名称始终显示在第一行
+                label = key_data['label']
+                # 功能描述显示在第二行（优先使用function，如果没有则使用custom_label）
+                function = custom_data.get('function', custom_data.get('custom_label', ''))
                 text_color = custom_data.get('custom_text_color', self.config.get('key_text_color', '#333333'))
                 
-                # 计算文本位置（居中）
-                bbox = draw.textbbox((0, 0), label, font=font)
-                text_width = bbox[2] - bbox[0]
-                text_height = bbox[3] - bbox[1]
-                text_x = x + (width - text_width) // 2
-                text_y = y + (height - text_height) // 2
+                # 根据键位大小自适应计算字体大小
+                key_font_size = max(min(width, height) // 3, 8)  # 最小8像素
                 
-                draw.text((text_x, text_y), label, fill=text_color, font=font)
+                # 为当前键位创建合适的字体
+                key_font = None
+                try:
+                    font_family = self.config.get('font_family', 'Arial')
+                    key_font = ImageFont.truetype(font_family, key_font_size)
+                except:
+                    # 尝试常见的中文字体
+                    chinese_fonts = [
+                        'msyh.ttc',  # 微软雅黑
+                        'simsun.ttc',  # 宋体
+                        'simhei.ttf',  # 黑体
+                        'simkai.ttf',  # 楷体
+                        'simfang.ttf',  # 仿宋
+                        'STHeiti',  # 华文黑体
+                        'STSong',  # 华文宋体
+                        'STKaiti',  # 华文楷体
+                        'STFangsong',  # 华文仿宋
+                    ]
+                    for chinese_font in chinese_fonts:
+                        try:
+                            key_font = ImageFont.truetype(chinese_font, key_font_size)
+                            break
+                        except:
+                            continue
+                
+                if key_font is None:
+                    key_font = ImageFont.load_default()
+                
+                # 如果有功能描述，分两行显示
+                if function:
+                    # 计算两行的总高度
+                    label_bbox = draw.textbbox((0, 0), label, font=key_font)
+                    label_height = label_bbox[3] - label_bbox[1]
+                    
+                    function_bbox = draw.textbbox((0, 0), function, font=key_font)
+                    function_height = function_bbox[3] - function_bbox[1]
+                    
+                    total_height = label_height + function_height + 4  # 4是行间距
+                    
+                    # 绘制键位名称（上方）
+                    label_width = label_bbox[2] - label_bbox[0]
+                    label_x = x + (width - label_width) // 2
+                    label_y = y + (height - total_height) // 2
+                    draw.text((label_x, label_y), label, fill=text_color, font=key_font)
+                    
+                    # 绘制功能描述（下方）
+                    function_width = function_bbox[2] - function_bbox[0]
+                    function_x = x + (width - function_width) // 2
+                    function_y = y + (height - total_height) // 2 + label_height + 4
+                    draw.text((function_x, function_y), function, fill=text_color, font=key_font)
+                else:
+                    # 没有功能描述，居中显示键位名称
+                    bbox = draw.textbbox((0, 0), label, font=key_font)
+                    text_width = bbox[2] - bbox[0]
+                    text_height = bbox[3] - bbox[1]
+                    text_x = x + (width - text_width) // 2
+                    text_y = y + (height - text_height) // 2
+                    
+                    draw.text((text_x, text_y), label, fill=text_color, font=key_font)
                 
                 x += width + key_spacing
             y += height + key_spacing

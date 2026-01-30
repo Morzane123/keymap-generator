@@ -15,6 +15,7 @@ A keyboard keymap editing and generation tool designed for Minecraft modpack aut
   - Custom fonts (system fonts supported)
 - ✅ Individual key customization:
   - Custom label text
+  - Function description display (function displayed below key name, e.g., Q key shows "Left Peek")
   - Custom key color
   - Custom text color
 - ✅ One-click export keymap as PNG/JPG image
@@ -60,6 +61,7 @@ python main.py
    - Click on any key on the keyboard
    - Edit in the "Key Edit" tab on the right
    - Enter custom label text
+   - Enter function description (e.g., Left Peek, Right Peek, etc.), which will be displayed below the key name
    - Select key color and text color
    - Click "Reset This Key" to restore default settings
 
@@ -87,6 +89,17 @@ Bei Yu Studio (北域工作室)
 This project is for learning and personal use only.
 
 ## Changelog
+
+### v1.2.0
+- Optimized 104-key layout: moved numpad to the right side to match standard keyboard layout
+- Fixed Chinese character display issues in exported images, added Chinese font support
+- Fixed missing original key names issue, ensuring original key names always display on the first line
+- Added auto-resizing text feature: automatically adjusts text size based on key size
+- Improved font rendering quality in exported images
+
+### v1.1.0
+- New function description feature: display function description below key name
+- Fixed NameError when exporting images
 
 ### v1.0.0
 - Initial release
