@@ -1,36 +1,96 @@
-# 键位图生成器
+# Keyboard Keymap Editor and Generator
 
-#### Description
-{**When you're done, you can delete the content in this README and update the file with details for others getting started with your repository**}
+A keyboard keymap editing and generation tool designed for Minecraft modpack authors, supporting 104-key, 96-key, and 87-key keyboard layouts.
 
-#### Software Architecture
-Software architecture description
+## Features
 
-#### Installation
+- ✅ Support for three keyboard layouts:
+  - 104-key (Standard Full Size)
+  - 96-key (Compact)
+  - 87-key (TKL without Numpad)
+- ✅ Visual key editing interface
+- ✅ Highly customizable options:
+  - Key size, spacing, corner radius
+  - Key background color, border color, text color
+  - Custom fonts (system fonts supported)
+- ✅ Individual key customization:
+  - Custom label text
+  - Custom key color
+  - Custom text color
+- ✅ One-click export keymap as PNG/JPG image
+- ✅ Configuration save and load (JSON format)
 
-1.  xxxx
-2.  xxxx
-3.  xxxx
+## Installation
 
-#### Instructions
+### Requirements
 
-1.  xxxx
-2.  xxxx
-3.  xxxx
+- Python 3.6 or higher
+- pip package manager
 
-#### Contribution
+### Installation Steps
 
-1.  Fork the repository
-2.  Create Feat_xxx branch
-3.  Commit your code
-4.  Create Pull Request
+1. Clone or download this project to your local machine
 
+2. Install dependencies:
 
-#### Gitee Feature
+```bash
+pip install -r requirements.txt
+```
 
-1.  You can use Readme\_XXX.md to support different languages, such as Readme\_en.md, Readme\_zh.md
-2.  Gitee blog [blog.gitee.com](https://blog.gitee.com)
-3.  Explore open source project [https://gitee.com/explore](https://gitee.com/explore)
-4.  The most valuable open source project [GVP](https://gitee.com/gvp)
-5.  The manual of Gitee [https://gitee.com/help](https://gitee.com/help)
-6.  The most popular members  [https://gitee.com/gitee-stars/](https://gitee.com/gitee-stars/)
+## Usage
+
+### Launch the Program
+
+```bash
+python main.py
+```
+
+### User Guide
+
+1. **Select Keyboard Layout**
+   - Choose your desired keyboard layout from the dropdown menu in the top left (104-key/96-key/87-key)
+
+2. **Global Configuration**
+   - Click the "Global Config" tab on the right
+   - Adjust key size, spacing, corner radius, and other parameters
+   - Select key background color, border color, and text color
+   - Click the "Select Font" button to set the font
+
+3. **Edit Individual Keys**
+   - Click on any key on the keyboard
+   - Edit in the "Key Edit" tab on the right
+   - Enter custom label text
+   - Select key color and text color
+   - Click "Reset This Key" to restore default settings
+
+4. **Export Keymap Image**
+   - Click the "Export Keymap" button
+   - Choose save location and file format (PNG/JPG)
+   - The keymap image will be automatically generated and saved
+
+5. **Save/Load Configuration**
+   - Click "Save Config" to save current settings as a JSON file
+   - Click "Load Config" to import a previously saved configuration
+
+## File Description
+
+- `main.py` - Main program file
+- `keyboard_layouts.py` - Keyboard layout data definition
+- `requirements.txt` - Python dependency list
+
+## Author
+
+Bei Yu Studio (北域工作室)
+
+## License
+
+This project is for learning and personal use only.
+
+## Changelog
+
+### v1.0.0
+- Initial release
+- Support for 104-key, 96-key, 87-key layouts
+- Implement key editing and customization features
+- Implement image export functionality
+- Implement configuration save/load functionality
