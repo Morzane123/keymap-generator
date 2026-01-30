@@ -10,28 +10,29 @@ KEYBOARD_LAYOUTS = {
             # 第一行：Esc, F1-F12, PrtSc, ScrLk, Pause
             [
                 {"code": "Esc", "width": 1, "height": 1, "label": "Esc"},
-                {"code": "space_1", "width": 1.5, "height": 1, "label": "", "type": "placeholder"},
+                {"code": "space_1", "width": 0.5, "height": 1, "label": "", "type": "placeholder"},
                 {"code": "F1", "width": 1, "height": 1, "label": "F1"},
                 {"code": "F2", "width": 1, "height": 1, "label": "F2"},
                 {"code": "F3", "width": 1, "height": 1, "label": "F3"},
                 {"code": "F4", "width": 1, "height": 1, "label": "F4"},
-                {"code": "space_2", "width": 1.5, "height": 1, "label": "", "type": "placeholder"},
+                {"code": "space_2", "width": 0.5, "height": 1, "label": "", "type": "placeholder"},
                 {"code": "F5", "width": 1, "height": 1, "label": "F5"},
                 {"code": "F6", "width": 1, "height": 1, "label": "F6"},
                 {"code": "F7", "width": 1, "height": 1, "label": "F7"},
                 {"code": "F8", "width": 1, "height": 1, "label": "F8"},
-                {"code": "space_3", "width": 1.5, "height": 1, "label": "", "type": "placeholder"},
+                {"code": "space_3", "width": 0.5, "height": 1, "label": "", "type": "placeholder"},
                 {"code": "F9", "width": 1, "height": 1, "label": "F9"},
                 {"code": "F10", "width": 1, "height": 1, "label": "F10"},
                 {"code": "F11", "width": 1, "height": 1, "label": "F11"},
                 {"code": "F12", "width": 1, "height": 1, "label": "F12"},
-                {"code": "space_4", "width": 1.5, "height": 1, "label": "", "type": "placeholder"},
+                {"code": "space_4", "width": 0.5, "height": 1, "label": "", "type": "placeholder"},
                 {"code": "PrtSc", "width": 1, "height": 1, "label": "PrtSc"},
                 {"code": "ScrLk", "width": 1, "height": 1, "label": "ScrLk"},
                 {"code": "Pause", "width": 1, "height": 1, "label": "Pause"},
             ],
-            # 第二行：主键盘第一行 + 小键盘NumLock, /, *, -
+            # 第二行：主键盘第一行 + 导航键区 + 小键盘区
             [
+                # 主键盘区容器
                 {"code": "Backquote", "width": 1, "height": 1, "label": "`"},
                 {"code": "1", "width": 1, "height": 1, "label": "1"},
                 {"code": "2", "width": 1, "height": 1, "label": "2"},
@@ -46,18 +47,23 @@ KEYBOARD_LAYOUTS = {
                 {"code": "Minus", "width": 1, "height": 1, "label": "-"},
                 {"code": "Equal", "width": 1, "height": 1, "label": "="},
                 {"code": "Backspace", "width": 2, "height": 1, "label": "Backspace"},
-                {"code": "space_5", "width": 1.5, "height": 1, "label": "", "type": "placeholder"},
+                # 主键盘与导航键区之间的占位
+                {"code": "space_5", "width": 2.5, "height": 1, "label": "", "type": "placeholder"},
+                # 导航键区容器
                 {"code": "Insert", "width": 1, "height": 1, "label": "Ins"},
                 {"code": "Home", "width": 1, "height": 1, "label": "Home"},
                 {"code": "PageUp", "width": 1, "height": 1, "label": "PgUp"},
-                {"code": "space_6", "width": 1.5, "height": 1, "label": "", "type": "placeholder"},
+                # 导航键区与小键盘区之间的占位
+                {"code": "space_6", "width": 0.5, "height": 1, "label": "", "type": "placeholder"},
+                # 小键盘区容器
                 {"code": "NumLock", "width": 1, "height": 1, "label": "Num"},
                 {"code": "NumpadSlash", "width": 1, "height": 1, "label": "/"},
                 {"code": "NumpadAsterisk", "width": 1, "height": 1, "label": "*"},
                 {"code": "NumpadMinus", "width": 1, "height": 1, "label": "-"},
             ],
-            # 第三行：Tab, Q-P + 小键盘7-9, +
+            # 第三行：Tab行 + 导航键区 + 小键盘区
             [
+                # 主键盘区容器
                 {"code": "Tab", "width": 1.5, "height": 1, "label": "Tab"},
                 {"code": "Q", "width": 1, "height": 1, "label": "Q"},
                 {"code": "W", "width": 1, "height": 1, "label": "W"},
@@ -72,18 +78,23 @@ KEYBOARD_LAYOUTS = {
                 {"code": "LeftBracket", "width": 1, "height": 1, "label": "["},
                 {"code": "RightBracket", "width": 1, "height": 1, "label": "]"},
                 {"code": "Backslash", "width": 1.5, "height": 1, "label": "\\"},
-                {"code": "space_7", "width": 1.5, "height": 1, "label": "", "type": "placeholder"},
+                # 主键盘与导航键区之间的占位
+                {"code": "space_7", "width": 2.5, "height": 1, "label": "", "type": "placeholder"},
+                # 导航键区容器
                 {"code": "Delete", "width": 1, "height": 1, "label": "Del"},
                 {"code": "End", "width": 1, "height": 1, "label": "End"},
                 {"code": "PageDown", "width": 1, "height": 1, "label": "PgDn"},
-                {"code": "space_8", "width": 1.5, "height": 1, "label": "", "type": "placeholder"},
+                # 导航键区与小键盘区之间的占位
+                {"code": "space_8", "width": 0.5, "height": 1, "label": "", "type": "placeholder"},
+                # 小键盘区容器
                 {"code": "Numpad7", "width": 1, "height": 1, "label": "7"},
                 {"code": "Numpad8", "width": 1, "height": 1, "label": "8"},
                 {"code": "Numpad9", "width": 1, "height": 1, "label": "9"},
                 {"code": "NumpadPlus", "width": 1, "height": 2, "label": "+"},
             ],
-            # 第四行：Caps, A-L, Enter + 小键盘4-6
+            # 第四行：Caps行 + 小键盘区
             [
+                # 主键盘区容器
                 {"code": "CapsLock", "width": 1.75, "height": 1, "label": "Caps"},
                 {"code": "A", "width": 1, "height": 1, "label": "A"},
                 {"code": "S", "width": 1, "height": 1, "label": "S"},
@@ -97,13 +108,16 @@ KEYBOARD_LAYOUTS = {
                 {"code": "Semicolon", "width": 1, "height": 1, "label": ";"},
                 {"code": "Quote", "width": 1, "height": 1, "label": "'"},
                 {"code": "Enter", "width": 2.25, "height": 1, "label": "Enter"},
-                {"code": "space_9", "width": 4.5, "height": 1, "label": "", "type": "placeholder"},
+                # 主键盘与小键盘区之间的占位
+                {"code": "space_9", "width": 6.75, "height": 1, "label": "", "type": "placeholder"},
+                # 小键盘区容器
                 {"code": "Numpad4", "width": 1, "height": 1, "label": "4"},
                 {"code": "Numpad5", "width": 1, "height": 1, "label": "5"},
                 {"code": "Numpad6", "width": 1, "height": 1, "label": "6"},
             ],
-            # 第五行：Shift, Z-M, Shift, ↑ + 小键盘1-3, Enter
+            # 第五行：Shift行 + 方向键 + 小键盘区
             [
+                # 主键盘区容器
                 {"code": "LeftShift", "width": 2.25, "height": 1, "label": "Shift"},
                 {"code": "Z", "width": 1, "height": 1, "label": "Z"},
                 {"code": "X", "width": 1, "height": 1, "label": "X"},
@@ -116,16 +130,21 @@ KEYBOARD_LAYOUTS = {
                 {"code": "Period", "width": 1, "height": 1, "label": "."},
                 {"code": "Slash", "width": 1, "height": 1, "label": "/"},
                 {"code": "RightShift", "width": 2.75, "height": 1, "label": "Shift"},
-                {"code": "space_10", "width": 2.5, "height": 1, "label": "", "type": "placeholder"},
+                # 主键盘与方向键之间的占位
+                {"code": "space_10", "width": 1.5, "height": 1, "label": "", "type": "placeholder"},
+                # 方向键区容器（仅↑键）
                 {"code": "UpArrow", "width": 1, "height": 1, "label": "↑"},
-                {"code": "space_11", "width": 1.5, "height": 1, "label": "", "type": "placeholder"},
+                # 方向键区与小键盘区之间的占位
+                {"code": "space_11", "width": 0.5, "height": 1, "label": "", "type": "placeholder"},
+                # 小键盘区容器
                 {"code": "Numpad1", "width": 1, "height": 1, "label": "1"},
                 {"code": "Numpad2", "width": 1, "height": 1, "label": "2"},
                 {"code": "Numpad3", "width": 1, "height": 1, "label": "3"},
                 {"code": "NumpadEnter", "width": 1, "height": 2, "label": "Enter"},
             ],
-            # 第六行：Ctrl, Win, Alt, Space, Alt, Win, Menu, Ctrl, ←↓→ + 小键盘0, .
+            # 第六行：系统键行 + 方向键 + 小键盘区
             [
+                # 主键盘区容器
                 {"code": "LeftCtrl", "width": 1.25, "height": 1, "label": "Ctrl"},
                 {"code": "LeftWin", "width": 1.25, "height": 1, "label": "Win"},
                 {"code": "LeftAlt", "width": 1.25, "height": 1, "label": "Alt"},
@@ -134,11 +153,15 @@ KEYBOARD_LAYOUTS = {
                 {"code": "RightWin", "width": 1.25, "height": 1, "label": "Win"},
                 {"code": "Menu", "width": 1.25, "height": 1, "label": "Menu"},
                 {"code": "RightCtrl", "width": 1.25, "height": 1, "label": "Ctrl"},
-                {"code": "space_12", "width": 1.5, "height": 1, "label": "", "type": "placeholder"},
+                # 主键盘与方向键之间的占位
+                {"code": "space_12", "width": 0.5, "height": 1, "label": "", "type": "placeholder"},
+                # 方向键区容器（←↓→）
                 {"code": "LeftArrow", "width": 1, "height": 1, "label": "←"},
                 {"code": "DownArrow", "width": 1, "height": 1, "label": "↓"},
                 {"code": "RightArrow", "width": 1, "height": 1, "label": "→"},
-                {"code": "space_13", "width": 1.5, "height": 1, "label": "", "type": "placeholder"},
+                # 方向键区与小键盘区之间的占位
+                {"code": "space_13", "width": 0.5, "height": 1, "label": "", "type": "placeholder"},
+                # 小键盘区容器
                 {"code": "Numpad0", "width": 2, "height": 1, "label": "0"},
                 {"code": "NumpadPeriod", "width": 1, "height": 1, "label": "."},
             ],
@@ -251,38 +274,6 @@ KEYBOARD_LAYOUTS = {
                 {"code": "DownArrow", "width": 1, "height": 1, "label": "↓"},
                 {"code": "RightArrow", "width": 1, "height": 1, "label": "→"},
                 {"code": "Delete", "width": 1, "height": 1, "label": "Del"},
-            ],
-            # 第七行：紧凑小键盘
-            [
-                {"code": "NumLock", "width": 1, "height": 1, "label": "Num"},
-                {"code": "NumpadSlash", "width": 1, "height": 1, "label": "/"},
-                {"code": "NumpadAsterisk", "width": 1, "height": 1, "label": "*"},
-                {"code": "NumpadMinus", "width": 1, "height": 1, "label": "-"},
-            ],
-            # 第八行：小键盘数字7-9, +
-            [
-                {"code": "Numpad7", "width": 1, "height": 1, "label": "7"},
-                {"code": "Numpad8", "width": 1, "height": 1, "label": "8"},
-                {"code": "Numpad9", "width": 1, "height": 1, "label": "9"},
-                {"code": "NumpadPlus", "width": 1, "height": 2, "label": "+"},
-            ],
-            # 第九行：小键盘数字4-6
-            [
-                {"code": "Numpad4", "width": 1, "height": 1, "label": "4"},
-                {"code": "Numpad5", "width": 1, "height": 1, "label": "5"},
-                {"code": "Numpad6", "width": 1, "height": 1, "label": "6"},
-            ],
-            # 第十行：小键盘数字1-3, Enter
-            [
-                {"code": "Numpad1", "width": 1, "height": 1, "label": "1"},
-                {"code": "Numpad2", "width": 1, "height": 1, "label": "2"},
-                {"code": "Numpad3", "width": 1, "height": 1, "label": "3"},
-                {"code": "NumpadEnter", "width": 1, "height": 2, "label": "Enter"},
-            ],
-            # 第十一行：小键盘0, .
-            [
-                {"code": "Numpad0", "width": 2, "height": 1, "label": "0"},
-                {"code": "NumpadPeriod", "width": 1, "height": 1, "label": "."},
             ],
         ],
     },

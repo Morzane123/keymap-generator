@@ -462,11 +462,11 @@ class MainWindow(QMainWindow):
         self.keyboard_widget = KeyboardWidget(self.current_layout, self.config)
         self.keyboard_widget.key_selected.connect(self.on_key_selected)
         
-        # 将键盘组件添加到场景中
-        self.graphics_scene.addWidget(self.keyboard_widget)
+        # 将键盘组件添加到场景中，并保存返回的proxy widget
+        self.keyboard_proxy = self.graphics_scene.addWidget(self.keyboard_widget)
         
         # 自动缩放以适应视图
-        self.graphics_view.fitInView(self.keyboard_widget, Qt.KeepAspectRatio)
+        self.graphics_view.fitInView(self.keyboard_proxy, Qt.KeepAspectRatio)
         
         left_layout.addWidget(self.graphics_view)
         
@@ -509,8 +509,13 @@ class MainWindow(QMainWindow):
         layout_types = ["104", "96", "87"]
         self.current_layout = layout_types[index]
         
-        # 保存当前自定义数据
-        old_data = self.keyboard_widget.get_custom_key_data()
+        # 保存当前自定义数据（过滤掉占位键）
+        old_data = {}
+        for key_code, data in self.keyboard_widget.get_custom_key_data().items():
+            # 跳过占位键
+            if key_code.startswith('space_'):
+                continue
+            old_data[key_code] = data
         
         # 创建新的键盘组件
         new_keyboard = KeyboardWidget(self.current_layout, self.config)
@@ -521,13 +526,14 @@ class MainWindow(QMainWindow):
             new_keyboard.update_key(key_code, data)
         
         # 替换键盘组件
-        self.graphics_scene.clear()
-        self.graphics_scene.addWidget(new_keyboard)
+        if hasattr(self, 'keyboard_proxy'):
+            self.graphics_scene.removeItem(self.keyboard_proxy)
+        self.keyboard_proxy = self.graphics_scene.addWidget(new_keyboard)
         self.keyboard_widget.deleteLater()
         self.keyboard_widget = new_keyboard
         
         # 自动缩放以适应视图
-        self.graphics_view.fitInView(self.keyboard_widget, Qt.KeepAspectRatio)
+        self.graphics_view.fitInView(self.keyboard_proxy, Qt.KeepAspectRatio)
         
     def on_config_changed(self, config):
         self.config = config
@@ -544,8 +550,8 @@ class MainWindow(QMainWindow):
     def resizeEvent(self, event):
         """窗口大小改变时自动缩放键盘"""
         super().resizeEvent(event)
-        if hasattr(self, 'graphics_view') and hasattr(self, 'keyboard_widget'):
-            self.graphics_view.fitInView(self.keyboard_widget, Qt.KeepAspectRatio)
+        if hasattr(self, 'graphics_view') and hasattr(self, 'keyboard_proxy'):
+            self.graphics_view.fitInView(self.keyboard_proxy, Qt.KeepAspectRatio)
         
     def export_image(self):
         """导出键位图为图片"""

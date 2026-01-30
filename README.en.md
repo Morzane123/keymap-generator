@@ -90,6 +90,32 @@ This project is for learning and personal use only.
 
 ## Changelog
 
+### v1.3.5
+- Precisely adjusted placeholder key widths in 104-key layout for perfect alignment
+- Recalculated spacing between areas to ensure proper alignment of main keyboard, navigation keys, and numpad
+- Unified gap spacing to 0.5 standard key width for all areas, matching real keyboard layout
+
+### v1.3.4
+- Fixed keyboard layout switching issue: filtered out placeholder key custom data to prevent errors during switching
+- Fixed duplicate definition in 96-key layout, removed redundant numpad rows
+- Optimized placeholder key widths in 104-key layout for more precise layout
+- Improved data processing logic during layout switching to ensure correct data migration
+
+### v1.3.3
+- Fixed RuntimeError when switching keyboard layouts
+- Redesigned 104-key layout: using container concept for precise alignment
+- Divided keyboard into three main areas: main keyboard area, navigation keys area, numpad area
+- Added detailed layout comments for easier maintenance and modification
+
+### v1.3.2
+- Optimized 104-key layout: adjusted placeholder key positions and sizes to better match real keyboard layout
+- Fine-tuned spacing for function key groups
+- Improved alignment of navigation keys (Insert/Home/PgUp, etc.) with numpad
+
+### v1.3.1
+- Fixed TypeError in auto-scaling preview area feature
+- Fixed QGraphicsView and QGraphicsScene integration issues
+
 ### v1.3.0
 - Optimized 104-key layout: added placeholder keys to achieve real 104-key layout effect, function keys grouped together
 - New auto-scaling preview area: keyboard automatically scales to fit window size
