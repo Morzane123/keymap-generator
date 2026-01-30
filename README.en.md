@@ -90,6 +90,12 @@ This project is for learning and personal use only.
 
 ## Changelog
 
+### v1.3.0
+- Optimized 104-key layout: added placeholder keys to achieve real 104-key layout effect, function keys grouped together
+- New auto-scaling preview area: keyboard automatically scales to fit window size
+- Support drag-to-scroll in preview area
+- Improved keyboard layout display effect, closer to real keyboard
+
 ### v1.2.0
 - Optimized 104-key layout: moved numpad to the right side to match standard keyboard layout
 - Fixed Chinese character display issues in exported images, added Chinese font support

@@ -26,7 +26,13 @@ class KeyButton(QFrame):
         super().__init__(parent)
         self.key_data = key_data
         self.config = config
-        self.setFrameStyle(QFrame.StyledPanel | QFrame.Raised)
+        self.is_placeholder = key_data.get('type') == 'placeholder'
+        
+        if not self.is_placeholder:
+            self.setFrameStyle(QFrame.StyledPanel | QFrame.Raised)
+        else:
+            self.setFrameStyle(QFrame.NoFrame)
+        
         self.setMouseTracking(True)
         self.custom_label = key_data.get('custom_label', '')
         self.function = key_data.get('function', '')
@@ -36,6 +42,10 @@ class KeyButton(QFrame):
     def paintEvent(self, event):
         painter = QPainter(self)
         painter.setRenderHint(QPainter.Antialiasing)
+        
+        # 如果是占位键位，不绘制任何内容
+        if self.is_placeholder:
+            return
         
         # 绘制键位背景
         if self.custom_color:
@@ -97,7 +107,8 @@ class KeyButton(QFrame):
             painter.drawText(rect, Qt.AlignCenter, label)
         
     def mousePressEvent(self, event):
-        self.clicked.emit(self.key_data['code'])
+        if not self.is_placeholder:
+            self.clicked.emit(self.key_data['code'])
         
     def update_config(self, config):
         self.config = config
@@ -437,12 +448,27 @@ class MainWindow(QMainWindow):
         left_layout.addLayout(layout_select_layout)
         
         # 键盘显示区域
-        scroll_area = QScrollArea()
-        scroll_area.setWidgetResizable(True)
+        from PyQt5.QtWidgets import QGraphicsView, QGraphicsScene
+        
+        self.graphics_scene = QGraphicsScene()
+        self.graphics_view = QGraphicsView(self.graphics_scene)
+        self.graphics_view.setRenderHint(QPainter.Antialiasing)
+        self.graphics_view.setDragMode(QGraphicsView.ScrollHandDrag)
+        self.graphics_view.setTransformationAnchor(QGraphicsView.AnchorUnderMouse)
+        self.graphics_view.setResizeAnchor(QGraphicsView.AnchorUnderMouse)
+        self.graphics_view.setVerticalScrollBarPolicy(Qt.ScrollBarAsNeeded)
+        self.graphics_view.setHorizontalScrollBarPolicy(Qt.ScrollBarAsNeeded)
+        
         self.keyboard_widget = KeyboardWidget(self.current_layout, self.config)
         self.keyboard_widget.key_selected.connect(self.on_key_selected)
-        scroll_area.setWidget(self.keyboard_widget)
-        left_layout.addWidget(scroll_area)
+        
+        # 将键盘组件添加到场景中
+        self.graphics_scene.addWidget(self.keyboard_widget)
+        
+        # 自动缩放以适应视图
+        self.graphics_view.fitInView(self.keyboard_widget, Qt.KeepAspectRatio)
+        
+        left_layout.addWidget(self.graphics_view)
         
         # 导出按钮
         export_layout = QHBoxLayout()
@@ -495,10 +521,13 @@ class MainWindow(QMainWindow):
             new_keyboard.update_key(key_code, data)
         
         # 替换键盘组件
-        scroll_area = self.keyboard_widget.parent().parent()
-        scroll_area.setWidget(new_keyboard)
+        self.graphics_scene.clear()
+        self.graphics_scene.addWidget(new_keyboard)
         self.keyboard_widget.deleteLater()
         self.keyboard_widget = new_keyboard
+        
+        # 自动缩放以适应视图
+        self.graphics_view.fitInView(self.keyboard_widget, Qt.KeepAspectRatio)
         
     def on_config_changed(self, config):
         self.config = config
@@ -511,6 +540,12 @@ class MainWindow(QMainWindow):
         
     def on_key_updated(self, key_code, data):
         self.keyboard_widget.update_key(key_code, data)
+        
+    def resizeEvent(self, event):
+        """窗口大小改变时自动缩放键盘"""
+        super().resizeEvent(event)
+        if hasattr(self, 'graphics_view') and hasattr(self, 'keyboard_widget'):
+            self.graphics_view.fitInView(self.keyboard_widget, Qt.KeepAspectRatio)
         
     def export_image(self):
         """导出键位图为图片"""
@@ -577,6 +612,11 @@ class MainWindow(QMainWindow):
             for key_data in row:
                 width = int(key_size * key_data['width'])
                 height = int(key_size * key_data['height'])
+                
+                # 如果是占位键位，跳过绘制
+                if key_data.get('type') == 'placeholder':
+                    x += width + key_spacing
+                    continue
                 
                 # 获取自定义数据
                 custom_data = {}
